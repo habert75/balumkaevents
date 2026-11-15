@@ -41,6 +41,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['change_password'])) {
     }
 }
 
+// Handle account email change (this is where password reset links are sent)
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['change_email'])) {
+    $newEmail = trim($_POST['new_email'] ?? '');
+    $currentPassword = $_POST['email_current_password'] ?? '';
+
+    if (!filter_var($newEmail, FILTER_VALIDATE_EMAIL)) {
+        $error = 'Please enter a valid email address';
+    } else {
+        $db = getDB();
+        $stmt = $db->prepare("SELECT password FROM admin_users WHERE id = ?");
+        $stmt->execute([$_SESSION['admin_id']]);
+        $user = $stmt->fetch();
+
+        if ($user && password_verify($currentPassword, $user['password'])) {
+            $db->prepare("UPDATE admin_users SET email = ? WHERE id = ?")->execute([$newEmail, $_SESSION['admin_id']]);
+            $success = 'Account email updated!';
+            $currentAdmin = getCurrentAdmin();
+        } else {
+            $error = 'Current password is incorrect';
+        }
+    }
+}
+
 include 'includes/header.php';
 ?>
 
@@ -70,6 +93,24 @@ include 'includes/header.php';
         <p><strong>Full Name:</strong> <?= e($currentAdmin['full_name']) ?></p>
         <p><strong>Email:</strong> <?= e($currentAdmin['email']) ?></p>
     </div>
+</div>
+
+<div class="card">
+    <h2>Account Email</h2>
+    <p style="color: #999; margin-bottom: 15px;">Password reset links are sent to this address. Make sure it is a mailbox you can read.</p>
+    <form method="POST" action="" style="max-width: 500px;">
+        <div class="form-group">
+            <label for="new_email">Email</label>
+            <input type="email" id="new_email" name="new_email" value="<?= e($currentAdmin['email']) ?>" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email_current_password">Current Password</label>
+            <input type="password" id="email_current_password" name="email_current_password" required>
+        </div>
+
+        <button type="submit" name="change_email" class="btn btn-primary">Update Email</button>
+    </form>
 </div>
 
 <div class="card">

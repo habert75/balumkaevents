@@ -67,6 +67,7 @@ CREATE TABLE IF NOT EXISTS registrations (
     registration_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     confirmation_code VARCHAR(50) UNIQUE,
     notes TEXT,
+    privacy_accepted_at DATETIME NULL,
     FOREIGN KEY (event_id) REFERENCES events(id) ON DELETE CASCADE,
     INDEX idx_event_id (event_id),
     INDEX idx_email (email),
@@ -81,6 +82,11 @@ CREATE TABLE IF NOT EXISTS newsletter_subscribers (
     email VARCHAR(100) NOT NULL UNIQUE,
     subscribed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     status ENUM('active', 'unsubscribed') DEFAULT 'active',
+    consent_at DATETIME NULL,
+    consent_source VARCHAR(50) NULL,
+    unsubscribed_at DATETIME NULL,
+    unsubscribe_token CHAR(64) NULL,
+    INDEX idx_unsubscribe_token (unsubscribe_token),
     INDEX idx_email (email),
     INDEX idx_status (status)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -97,6 +103,7 @@ CREATE TABLE IF NOT EXISTS contact_messages (
     phone VARCHAR(50),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     status ENUM('new', 'read', 'replied') DEFAULT 'new',
+    privacy_accepted_at DATETIME NULL,
     INDEX idx_status (status),
     INDEX idx_created_at (created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

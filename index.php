@@ -7,7 +7,8 @@ require_once 'includes/config.php';
 require_once 'includes/functions.php';
 
 // Get featured events for homepage
-$featuredEvents = getEvents(['featured' => 1, 'status' => 'upcoming', 'limit' => 3, 'order_by' => 'date', 'order_dir' => 'ASC']);
+syncPastEventStatuses();
+$featuredEvents = getEvents(['featured' => 1, 'when' => 'upcoming', 'limit' => 3, 'order_by' => 'date', 'order_dir' => 'ASC']);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -16,9 +17,7 @@ $featuredEvents = getEvents(['featured' => 1, 'status' => 'upcoming', 'limit' =>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BALUMUKA EVENTS - African Music • Dance • Culture</title>
     <link rel="stylesheet" href="mockup/styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/fonts/fonts.css">
 </head>
 <body>
     <!-- Navigation -->
@@ -148,8 +147,15 @@ $featuredEvents = getEvents(['featured' => 1, 'status' => 'upcoming', 'limit' =>
                 <h2>STAY IN THE LOOP</h2>
                 <p>Subscribe to our newsletter for event updates and exclusive offers</p>
                 <form class="newsletter-form">
-                    <input type="email" placeholder="Your email address" required>
+                    <div style="position:absolute; left:-9999px;" aria-hidden="true">
+                        <input type="text" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+                    <input type="email" name="email" placeholder="Your email address" required>
                     <button type="submit" class="btn btn-primary">SUBSCRIBE</button>
+                    <label class="newsletter-consent">
+                        <input type="checkbox" name="privacy" value="1" required>
+                        <span>I agree to receive the newsletter and have read the <a href="privacy.php" target="_blank" rel="noopener">Privacy Policy</a>. You can unsubscribe at any time.</span>
+                    </label>
                 </form>
             </div>
         </div>

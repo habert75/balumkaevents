@@ -52,9 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Login - BALUMUKA EVENTS</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/fonts/fonts.css">
     <style>
         * {
             margin: 0;
@@ -186,6 +184,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .back-link a:hover {
             color: #FFB627;
         }
+
+        .success {
+            background: rgba(0, 255, 0, 0.1);
+            border: 1px solid rgba(0, 255, 0, 0.3);
+            color: #4ade80;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .forgot-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .forgot-link a {
+            color: #999;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .forgot-link a:hover {
+            color: #FF6B35;
+        }
         
         @media (max-width: 768px) {
             .login-container {
@@ -201,6 +224,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <p>Admin Panel</p>
         </div>
         
+        <?php if (isset($_GET['reset'])): ?>
+            <div class="success">Your password has been changed. Please log in.</div>
+        <?php endif; ?>
+
         <?php if ($error): ?>
             <div class="error"><?= e($error) ?></div>
         <?php endif; ?>
@@ -232,6 +259,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             
             <button type="submit" class="btn">Login</button>
         </form>
+
+        <div class="forgot-link">
+            <a href="forgot-password.php">Forgot password?</a>
+        </div>
         
         <div class="back-link">
             <a href="<?= SITE_URL ?>">← Back to Website</a>

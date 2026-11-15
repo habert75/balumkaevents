@@ -35,6 +35,7 @@ include 'includes/header.php';
                         <th>Email</th>
                         <th>Status</th>
                         <th>Subscribed Date</th>
+                        <th></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -47,6 +48,14 @@ include 'includes/header.php';
                                 </span>
                             </td>
                             <td><?= formatDate($sub['subscribed_at'], 'M d, Y H:i') ?></td>
+                            <td>
+                                <form method="POST" action="gdpr-delete.php" onsubmit="return confirm('Permanently delete this subscriber?');">
+                                    <input type="hidden" name="type" value="subscriber">
+                                    <input type="hidden" name="id" value="<?= (int)$sub['id'] ?>">
+                                    <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
+                                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                </form>
+                            </td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>

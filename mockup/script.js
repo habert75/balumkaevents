@@ -170,27 +170,39 @@ document.addEventListener('DOMContentLoaded', function() {
         contactForm.addEventListener('submit', function(e) {
             e.preventDefault();
 
-            // Get form data
-            const formData = {
-                name: document.getElementById('name').value,
-                email: document.getElementById('contact-email').value,
-                phone: document.getElementById('contact-phone').value,
-                inquiryType: document.getElementById('inquiry-type').value,
-                message: document.getElementById('message').value
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.textContent;
+            const contactError = document.getElementById('contactError');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'SENDING...';
+            if (contactError) contactError.style.display = 'none';
+
+            const showError = (text) => {
+                if (contactError) {
+                    contactError.textContent = text;
+                    contactError.style.display = 'block';
+                }
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalBtnText;
             };
 
-            // Simulate form submission
-            console.log('Contact Form Submission:', formData);
-
-            // Show success message
-            contactForm.style.display = 'none';
-            document.getElementById('contactSuccess').style.display = 'block';
-
-            // Scroll to success message
-            document.getElementById('contactSuccess').scrollIntoView({ 
-                behavior: 'smooth', 
-                block: 'center' 
-            });
+            fetch(window.location.href, {
+                method: 'POST',
+                body: new FormData(contactForm),
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        contactForm.style.display = 'none';
+                        const success = document.getElementById('contactSuccess');
+                        success.style.display = 'block';
+                        success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    } else {
+                        showError((data.errors || ['Something went wrong. Please try again.']).join(' '));
+                    }
+                })
+                .catch(() => showError('Network error. Please try again or contact us directly.'));
         });
     }
 
@@ -199,24 +211,32 @@ document.addEventListener('DOMContentLoaded', function() {
     if (newsletterForm) {
         newsletterForm.addEventListener('submit', function(e) {
             e.preventDefault();
-            
+
             const emailInput = this.querySelector('input[type="email"]');
-            const email = emailInput.value;
-
-            // Simulate newsletter subscription
-            console.log('Newsletter Subscription:', email);
-
-            // Show feedback
             const button = this.querySelector('button');
             const originalText = button.textContent;
-            button.textContent = 'SUBSCRIBED!';
-            button.style.background = '#2A2A2A';
-            
-            setTimeout(() => {
-                button.textContent = originalText;
-                button.style.background = '';
-                emailInput.value = '';
-            }, 3000);
+            button.disabled = true;
+            button.textContent = 'SUBSCRIBING...';
+
+            const finish = (label, ok) => {
+                button.textContent = label;
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.disabled = false;
+                    if (ok) {
+                        newsletterForm.reset();
+                    }
+                }, 3000);
+            };
+
+            fetch('newsletter.php', {
+                method: 'POST',
+                body: new FormData(newsletterForm),
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            })
+                .then(response => response.json())
+                .then(data => finish(data.success ? 'SUBSCRIBED!' : 'CHECK YOUR EMAIL & CONSENT', data.success))
+                .catch(() => finish('ERROR - TRY AGAIN', false));
         });
     }
 

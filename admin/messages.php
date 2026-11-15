@@ -38,6 +38,7 @@ include 'includes/header.php';
                         <th>Message</th>
                         <th>Status</th>
                         <th>Date</th>
+                        <th></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -59,6 +60,14 @@ include 'includes/header.php';
                                 <span class="badge <?= $statusClass ?>"><?= e($msg['status']) ?></span>
                             </td>
                             <td><?= timeAgo($msg['created_at']) ?></td>
+                            <td>
+                                <form method="POST" action="gdpr-delete.php" onsubmit="return confirm('Permanently delete this message?');">
+                                    <input type="hidden" name="type" value="message">
+                                    <input type="hidden" name="id" value="<?= (int)$msg['id'] ?>">
+                                    <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
+                                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                </form>
+                            </td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>

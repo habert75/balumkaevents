@@ -6,8 +6,17 @@ define('BALUMKA_ACCESS', true);
 require_once 'includes/config.php';
 require_once 'includes/functions.php';
 
-// Get all upcoming events
-$events = getEvents(['status' => 'upcoming', 'order_by' => 'date', 'order_dir' => 'ASC']);
+// Keep stored statuses in sync with the calendar, then split by date (not by stored status)
+syncPastEventStatuses();
+$upcomingEvents = getEvents(['when' => 'upcoming', 'order_by' => 'date', 'order_dir' => 'ASC']);
+$pastEvents = getEvents(['when' => 'past', 'order_by' => 'date', 'order_dir' => 'DESC']);
+
+$sections = [
+    ['key' => 'upcoming', 'title' => null, 'events' => $upcomingEvents],
+];
+if (!empty($pastEvents)) {
+    $sections[] = ['key' => 'past', 'title' => 'PAST EVENTS ARCHIVE', 'events' => $pastEvents];
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -16,9 +25,7 @@ $events = getEvents(['status' => 'upcoming', 'order_by' => 'date', 'order_dir' =
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Events - BALUMUKA EVENTS</title>
     <link rel="stylesheet" href="mockup/styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/fonts/fonts.css">
 </head>
 <body>
     <!-- Navigation -->
@@ -64,16 +71,20 @@ $events = getEvents(['status' => 'upcoming', 'order_by' => 'date', 'order_dir' =
         </div>
     </section>
 
-    <!-- Events Grid -->
-    <section class="events-listing">
+    <!-- Events Grid: upcoming first, past events archived below -->
+    <?php foreach ($sections as $section): $isPast = $section['key'] === 'past'; ?>
+    <section class="events-listing <?= $isPast ? 'events-archive' : '' ?>">
         <div class="container">
+            <?php if ($section['title']): ?>
+                <h2 class="section-title archive-title"><?= e($section['title']) ?></h2>
+            <?php endif; ?>
             <div class="events-grid">
-                <?php if (empty($events)): ?>
+                <?php if (empty($section['events'])): ?>
                     <p style="text-align: center; color: #999; padding: 60px 20px; grid-column: 1 / -1;">
                         No upcoming events at the moment. Check back soon for exciting new events!
                     </p>
                 <?php else: ?>
-                    <?php foreach ($events as $event): 
+                    <?php foreach ($section['events'] as $event): 
                         $dateInfo = formatEventDate($event['date']);
                         $tagText = '';
                         $tagClass = '';
@@ -94,7 +105,7 @@ $events = getEvents(['status' => 'upcoming', 'order_by' => 'date', 'order_dir' =
                         $categoryClass = strtolower($event['category']);
                     ?>
                         <!-- Event Card -->
-                        <div class="event-card <?= $cardClass ?>" data-category="upcoming <?= $categoryClass ?>">
+                        <div class="event-card <?= $cardClass ?> <?= $isPast ? 'event-past' : '' ?>" data-category="<?= $isPast ? 'past' : 'upcoming' ?> <?= $categoryClass ?>">
                             <div class="event-image">
                                 <?php if ($tagText): ?>
                                     <div class="event-tag <?= $tagClass ?>"><?= e($tagText) ?></div>
@@ -125,7 +136,9 @@ $events = getEvents(['status' => 'upcoming', 'order_by' => 'date', 'order_dir' =
                                         <?php endif; ?>
                                     </div>
                                     <p class="event-description"><?= e(substr($event['description'], 0, 120)) ?><?= strlen($event['description']) > 120 ? '...' : '' ?></p>
-                                    <?php if ($event['ticket_link']): ?>
+                                    <?php if ($isPast): ?>
+                                        <span class="event-past-label">EVENT ENDED</span>
+                                    <?php elseif ($event['ticket_link']): ?>
                                         <a href="<?= e($event['ticket_link']) ?>" class="btn btn-small" target="_blank">GET TICKETS</a>
                                     <?php else: ?>
                                         <a href="guestlist.php" class="btn btn-small">JOIN GUEST LIST</a>
@@ -138,6 +151,7 @@ $events = getEvents(['status' => 'upcoming', 'order_by' => 'date', 'order_dir' =
             </div>
         </div>
     </section>
+    <?php endforeach; ?>
 
     <!-- CTA Section -->
     <section class="cta-section">

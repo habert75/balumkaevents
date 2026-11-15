@@ -7,8 +7,8 @@
                     <p>African Music • Dance • Culture</p>
                     <div class="social-links">
                         <a href="https://www.instagram.com/balumukaevents/" class="social-link">📷 Instagram</a>
-                        <a href="https://wa.me/420606443057" target="_blank" class="social-link">💬 WhatsApp</a>
-                        <a href="#" class="social-link">📘 Facebook</a>
+                        <a href="https://chat.whatsapp.com/H126mKROR0PCKFFcHAj555?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener" class="social-link">💬 WhatsApp</a>
+                        <a href="http://www.facebook.com/BalumukaEvents" target="_blank" rel="noopener" class="social-link">📘 Facebook</a>
                     </div>
                 </div>
                 <div class="footer-section">
@@ -31,7 +31,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; <?= date('Y') ?> Balumuka Events. All rights reserved. | <a href="admin/login.php" style="color: #666;">Admin</a></p>
+                <p>&copy; <?= date('Y') ?> Balumuka Events. All rights reserved. | <a href="privacy.php" style="color: #666;">Privacy Policy</a> | <a href="admin/login.php" style="color: #666;">Admin</a></p>
             </div>
         </div>
     </footer>

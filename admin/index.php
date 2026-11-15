@@ -10,6 +10,8 @@ $pageTitle = 'Dashboard';
 
 // Get statistics
 $db = getDB();
+syncPastEventStatuses();
+purgeExpiredData(); // enforce the data retention period
 
 $totalEvents = $db->query("SELECT COUNT(*) FROM events")->fetchColumn();
 $upcomingEvents = $db->query("SELECT COUNT(*) FROM events WHERE status = 'upcoming'")->fetchColumn();
@@ -21,7 +23,7 @@ $subscribers = $db->query("SELECT COUNT(*) FROM newsletter_subscribers WHERE sta
 $recentEvents = getEvents(['limit' => 5, 'order_by' => 'created_at', 'order_dir' => 'DESC']);
 
 // Get upcoming events
-$upcomingEventsList = getEvents(['status' => 'upcoming', 'limit' => 5, 'order_by' => 'date', 'order_dir' => 'ASC']);
+$upcomingEventsList = getEvents(['when' => 'upcoming', 'limit' => 5, 'order_by' => 'date', 'order_dir' => 'ASC']);
 
 include 'includes/header.php';
 ?>

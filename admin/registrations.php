@@ -24,7 +24,7 @@ include 'includes/header.php';
 <div class="top-bar">
     <div class="page-title-section">
         <h1>Guest List & Registrations</h1>
-        <p>Manage event registrations and guest lists</p>
+        <p>Manage event registrations and guest lists. Entries are deleted automatically <?= (int)DATA_RETENTION_MONTHS ?> months after the event; use Delete to honour an erasure request earlier.</p>
     </div>
 </div>
 
@@ -46,6 +46,7 @@ include 'includes/header.php';
                         <th>Quantity</th>
                         <th>Status</th>
                         <th>Date</th>
+                        <th></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -69,6 +70,14 @@ include 'includes/header.php';
                                 <span class="badge <?= $statusClass ?>"><?= e($reg['payment_status']) ?></span>
                             </td>
                             <td><?= formatDate($reg['registration_date'], 'M d, Y H:i') ?></td>
+                            <td>
+                                <form method="POST" action="gdpr-delete.php" onsubmit="return confirm('Permanently delete this guest list entry?');">
+                                    <input type="hidden" name="type" value="registration">
+                                    <input type="hidden" name="id" value="<?= (int)$reg['id'] ?>">
+                                    <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
+                                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                </form>
+                            </td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>

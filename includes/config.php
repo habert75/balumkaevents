@@ -29,6 +29,12 @@ define('SITE_NAME', 'BALUMUKA EVENTS');
 define('SITE_URL', $isLocal ? 'http://localhost/Balumkaevents' : 'https://balumukaevents.com');
 define('ADMIN_EMAIL', 'info@balumukaevents.com');
 
+// Privacy / GDPR
+define('PRIVACY_CONTROLLER_NAME', 'Jamba Mulimbwe (trading as Balumuka Events)');
+define('PRIVACY_CONTROLLER_ADDRESS', 'Janáčkovo nábřeží 85/5');
+define('PRIVACY_CONTACT_EMAIL', 'Jmulimbwe@gmail.com');
+define('DATA_RETENTION_MONTHS', 12); // guest list data is deleted this many months after the event
+
 // File Upload Configuration
 define('UPLOAD_DIR', dirname(__DIR__) . '/uploads/events/');
 define('UPLOAD_URL', SITE_URL . '/uploads/events/');
@@ -41,7 +47,9 @@ ini_set('session.use_only_cookies', 1);
 ini_set('session.cookie_secure', $isLocal ? 0 : 1);
 session_name('BALUMKA_SESSION');
 
-if (session_status() === PHP_SESSION_NONE) {
+// Only the admin area needs a session cookie; public visitors get no cookies at all
+$isAdminArea = strpos($_SERVER['SCRIPT_NAME'] ?? '', '/admin/') !== false;
+if (session_status() === PHP_SESSION_NONE && ($isAdminArea || isset($_COOKIE['BALUMKA_SESSION']))) {
     session_start();
 }
 

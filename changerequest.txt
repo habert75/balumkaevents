@@ -1,0 +1,16 @@
+I would like to request a few updates and improvements to the website.
+
+### 1. Event Page
+The event page is not updating automatically. For example, when I open it, the past events are displayed at the top.
+
+- Upcoming events should automatically appear at the top.
+- Past events should move down or into an archive.
+- The Guest List / Tickets section should always display the next upcoming event.
+
+### 2. Contact Page
+The telephone number needs to be updated.
+
+### 3. WhatsApp Community
+Please update the WhatsApp Community link to the following:
+
+https://chat.whatsapp.com/H126mKROR0PCKFFcHAj555?s=cl&p=a&iam=2

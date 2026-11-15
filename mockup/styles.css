@@ -624,9 +624,70 @@ section {
 
 .newsletter-form {
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
     max-width: 500px;
     margin: 0 auto;
+}
+
+.newsletter-form .newsletter-consent {
+    flex-basis: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12px;
+    text-align: left;
+    opacity: 0.9;
+    cursor: pointer;
+}
+
+.newsletter-form .newsletter-consent input {
+    flex: none;
+    width: auto;
+    padding: 0;
+    margin-top: 2px;
+}
+
+.newsletter-form .newsletter-consent a {
+    text-decoration: underline;
+}
+
+.legal-content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    line-height: 1.7;
+}
+
+.legal-content h2 {
+    font-size: 22px;
+    margin: 35px 0 10px;
+    letter-spacing: 1px;
+}
+
+.legal-content ul {
+    margin: 10px 0 10px 20px;
+    list-style: disc;
+}
+
+.legal-content a {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+.legal-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.legal-content th,
+.legal-content td {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid var(--dark-tertiary);
+    vertical-align: top;
 }
 
 .newsletter-form input {
@@ -721,6 +782,29 @@ section {
 /* === EVENTS LISTING === */
 .events-listing {
     background: var(--dark-bg);
+}
+
+.events-archive {
+    padding-top: 0;
+}
+
+.archive-title {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-top: 40px;
+    border-top: 1px solid var(--dark-tertiary);
+}
+
+.event-card.event-past {
+    opacity: 0.6;
+    filter: grayscale(0.7);
+}
+
+.event-past-label {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--gray-text);
 }
 
 /* === STORY SECTION === */
@@ -1039,6 +1123,14 @@ section {
 
 .sidebar-event.featured {
     border: 2px solid var(--primary-color);
+}
+
+.sidebar-next-label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--primary-color);
+    margin-bottom: 6px;
 }
 
 .sidebar-date {
