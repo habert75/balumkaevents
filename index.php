@@ -16,7 +16,7 @@ $featuredEvents = getEvents(['featured' => 1, 'when' => 'upcoming', 'limit' => 3
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BALUMUKA EVENTS - African Music • Dance • Culture</title>
-    <link rel="stylesheet" href="mockup/styles.css">
+    <link rel="stylesheet" href="mockup/styles.css?v=<?= filemtime(__DIR__ . '/mockup/styles.css') ?>">
     <link rel="stylesheet" href="assets/fonts/fonts.css">
 </head>
 <body>
@@ -146,16 +146,17 @@ $featuredEvents = getEvents(['featured' => 1, 'when' => 'upcoming', 'limit' => 3
             <div class="newsletter-content">
                 <h2>STAY IN THE LOOP</h2>
                 <p>Subscribe to our newsletter for event updates and exclusive offers</p>
-                <form class="newsletter-form">
+                <form class="newsletter-form" style="flex-wrap: wrap;" novalidate>
                     <div style="position:absolute; left:-9999px;" aria-hidden="true">
                         <input type="text" name="website" tabindex="-1" autocomplete="off">
                     </div>
                     <input type="email" name="email" placeholder="Your email address" required>
                     <button type="submit" class="btn btn-primary">SUBSCRIBE</button>
-                    <label class="newsletter-consent">
-                        <input type="checkbox" name="privacy" value="1" required>
+                    <label class="newsletter-consent" style="flex-basis: 100%; display: flex; align-items: flex-start; gap: 8px; text-align: left; font-size: 12px; cursor: pointer;">
+                        <input type="checkbox" name="privacy" value="1" style="flex: none; width: auto; padding: 0; margin-top: 2px;">
                         <span>I agree to receive the newsletter and have read the <a href="privacy.php" target="_blank" rel="noopener">Privacy Policy</a>. You can unsubscribe at any time.</span>
                     </label>
+                    <p class="newsletter-message" role="alert" style="flex-basis: 100%; display: none; font-size: 13px; text-align: left; margin: 0;"></p>
                 </form>
             </div>
         </div>
@@ -163,6 +164,6 @@ $featuredEvents = getEvents(['featured' => 1, 'when' => 'upcoming', 'limit' => 3
 
     <?php include __DIR__ . '/includes/footer.php'; ?>
 
-    <script src="mockup/script.js"></script>
+    <script src="mockup/script.js?v=<?= filemtime(__DIR__ . '/mockup/script.js') ?>"></script>
 </body>
 </html>

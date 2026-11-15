@@ -14,7 +14,7 @@ $months = (int)DATA_RETENTION_MONTHS;
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy - BALUMUKA EVENTS</title>
-    <link rel="stylesheet" href="mockup/styles.css">
+    <link rel="stylesheet" href="mockup/styles.css?v=<?= filemtime(__DIR__ . '/mockup/styles.css') ?>">
     <link rel="stylesheet" href="assets/fonts/fonts.css">
 </head>
 <body>
@@ -151,6 +151,6 @@ $months = (int)DATA_RETENTION_MONTHS;
 
     <?php include __DIR__ . '/includes/footer.php'; ?>
 
-    <script src="mockup/script.js"></script>
+    <script src="mockup/script.js?v=<?= filemtime(__DIR__ . '/mockup/script.js') ?>"></script>
 </body>
 </html>

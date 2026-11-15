@@ -24,7 +24,7 @@ if (!empty($pastEvents)) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Events - BALUMUKA EVENTS</title>
-    <link rel="stylesheet" href="mockup/styles.css">
+    <link rel="stylesheet" href="mockup/styles.css?v=<?= filemtime(__DIR__ . '/mockup/styles.css') ?>">
     <link rel="stylesheet" href="assets/fonts/fonts.css">
 </head>
 <body>
@@ -166,6 +166,6 @@ if (!empty($pastEvents)) {
 
     <?php include __DIR__ . '/includes/footer.php'; ?>
 
-    <script src="mockup/script.js"></script>
+    <script src="mockup/script.js?v=<?= filemtime(__DIR__ . '/mockup/script.js') ?>"></script>
 </body>
 </html>

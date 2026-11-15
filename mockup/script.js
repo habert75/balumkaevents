@@ -213,18 +213,41 @@ document.addEventListener('DOMContentLoaded', function() {
             e.preventDefault();
 
             const emailInput = this.querySelector('input[type="email"]');
+            const consentBox = this.querySelector('input[name="privacy"]');
+            const message = this.querySelector('.newsletter-message');
             const button = this.querySelector('button');
             const originalText = button.textContent;
+
+            const showMessage = (text, isError) => {
+                if (!message) return;
+                message.textContent = text;
+                message.style.color = isError ? '#ff8080' : '#fff';
+                message.style.display = text ? 'block' : 'none';
+            };
+            showMessage('', false);
+
+            if (!emailInput.value.trim() || !emailInput.checkValidity()) {
+                showMessage('Please enter a valid email address.', true);
+                emailInput.focus();
+                return;
+            }
+            if (consentBox && !consentBox.checked) {
+                showMessage('Please tick the box to agree to the Privacy Policy before subscribing.', true);
+                return;
+            }
+
             button.disabled = true;
             button.textContent = 'SUBSCRIBING...';
 
-            const finish = (label, ok) => {
+            const finish = (label, ok, text) => {
                 button.textContent = label;
+                showMessage(text, !ok);
                 setTimeout(() => {
                     button.textContent = originalText;
                     button.disabled = false;
                     if (ok) {
                         newsletterForm.reset();
+                        showMessage('', false);
                     }
                 }, 3000);
             };
@@ -235,8 +258,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 headers: { 'X-Requested-With': 'XMLHttpRequest' }
             })
                 .then(response => response.json())
-                .then(data => finish(data.success ? 'SUBSCRIBED!' : 'CHECK YOUR EMAIL & CONSENT', data.success))
-                .catch(() => finish('ERROR - TRY AGAIN', false));
+                .then(data => {
+                    if (data.success) {
+                        finish('SUBSCRIBED!', true, 'Thank you for subscribing!');
+                    } else {
+                        finish(originalText, false, (data.errors || ['Something went wrong. Please try again.']).join(' '));
+                    }
+                })
+                .catch(() => finish(originalText, false, 'Network error. Please try again.'));
         });
     }
 
